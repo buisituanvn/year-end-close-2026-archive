@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Personal General Ledger | Year-End Close Archive</title>
+  <meta name="description" content="A double-entry personal archive of 2026: every project, shipped script, published post, and honest write-off balanced to 0.00 variance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="doc-code">STATEMENT NO. FY2026-CLOSE</span>
+        <span class="doc-status" id="header-balance-badge">TRIAL BALANCE: BALANCED (0.00 VARIANCE)</span>
+      </div>
+      <div class="masthead-main">
+        <div>
+          <p class="eyebrow">DEV New Year Challenge · Personal Archive</p>
+          <h1>2026 Personal General Ledger</h1>
+          <p class="subtitle">
+            An accountant's year-end close for 2026. Every shipped script, financial model, published post, and dead end booked as a double-entry journal voucher.
+          </p>
+        </div>
+        <div class="masthead-actions no-print">
+          <button type="button" class="btn btn-secondary" id="btn-export-csv">Export Excel CSV</button>
+          <button type="button" class="btn btn-primary" id="btn-print">Print Statement</button>
+        </div>
+      </div>
+
+      <section class="kpi-strip" aria-label="2026 Trial Balance Summary">
+        <article class="kpi-card">
+          <span class="kpi-label">Journal Entries</span>
+          <strong class="kpi-value mono" id="kpi-entries">0</strong>
+          <span class="kpi-meta" id="kpi-artifacts">0 shipped assets</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total Hours Debited</span>
+          <strong class="kpi-value mono" id="kpi-hours">0.00</strong>
+          <span class="kpi-meta">Matched 1:1 to Time Equity</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Write-Off Ratio</span>
+          <strong class="kpi-value mono tone-writeoff" id="kpi-writeoff">0.0%</strong>
+          <span class="kpi-meta" id="kpi-writeoff-hours">0.00 hrs expensed</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Trial Balance Variance</span>
+          <strong class="kpi-value mono tone-balanced" id="kpi-variance">0.00</strong>
+          <span class="kpi-meta">Debits = Credits</span>
+        </article>
+      </section>
+    </header>
+
+    <nav class="tab-bar no-print" role="tablist" aria-label="Archive Sections">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="trial-balance">1. Trial Balance</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="general-ledger">2. General Ledger</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="github-sync">3. Live GitHub Audit</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="write-offs">4. Write-Off Notes</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="close-own">5. Close Your Own 2026</button>
+    </nav>
+
+    <main class="workspace">
+      <!-- TAB 1: TRIAL BALANCE -->
+      <section class="panel is-active" id="panel-trial-balance" role="tabpanel">
+        <div class="grid-two">
+          <article class="card">
+            <div class="card-head">
+              <h2>Account Group Summary (FY 2026)</h2>
+              <span class="mono small-muted">Click a row to open General Ledger</span>
+            </div>
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th class="num">Entries</th>
+                    <th class="num">Debit (Hrs)</th>
+                    <th class="num">Share</th>
+                  </tr>
+                </thead>
+                <tbody id="trial-balance-rows"></tbody>
+                <tfoot>
+                  <tr>
+                    <td><strong>Total Debits (Assets + Write-Offs)</strong></td>
+                    <td class="num mono" id="tb-total-entries">0</td>
+                    <td class="num mono" id="tb-total-debits">0.00</td>
+                    <td class="num mono">100.0%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total Credits (9000 · 2026 Time Equity)</strong></td>
+                    <td class="num mono" id="tb-total-credits-count">0</td>
+                    <td class="num mono" id="tb-total-credits">0.00</td>
+                    <td class="num mono">100.0%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Monthly Posting Cadence (Jan - Dec 2026)</h2>
+              <span class="mono small-muted" id="chart-hint">Click any month bar to filter</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-shipped"></i>Shipped & Published Hours</span>
+              <span><i class="swatch swatch-writeoff"></i>Write-Offs & Rework Hours</span>
+            </div>
+            <div class="svg-chart-wrap" id="monthly-chart-wrap"></div>
+          </article>
+        </div>
+
+        <article class="card statement-note">
+          <h2>Auditor's Closing Memo</h2>
+          <p>
+            Most year-in-review pages read like press releases. After 18+ years working with accounting ledgers and financial statements, I trust a closing book more when it lists the write-offs right next to the assets. Every entry below pairs the hours spent (Debit) with the finite 2026 time equity used (Credit), keeping the books balanced at 0.00 variance while leaving an honest opening balance for January 1, 2027.
+          </p>
+        </article>
+      </section>
+
+      <!-- TAB 2: GENERAL LEDGER -->
+      <section class="panel" id="panel-general-ledger" role="tabpanel">
+        <article class="card">
+          <div class="card-head">
+            <h2>2026 General Ledger (All Journal Vouchers)</h2>
+            <span class="mono small-muted" id="ledger-count-label">Showing 0 entries</span>
+          </div>
+
+          <div class="filter-bar no-print">
+            <label>
+              <span>Quarter</span>
+              <select id="filter-quarter">
+                <option value="ALL">All Quarters</option>
+                <option value="Q1">Q1 (Jan-Mar)</option>
+                <option value="Q2">Q2 (Apr-Jun)</option>
+                <option value="Q3">Q3 (Jul-Sep)</option>
+                <option value="Q4">Q4 (Oct-Dec)</option>
+              </select>
+            </label>
+            <label>
+              <span>Month</span>
+              <select id="filter-month">
+                <option value="ALL">All Months</option>
+                <option value="1">01 - Jan</option>
+                <option value="2">02 - Feb</option>
+                <option value="3">03 - Mar</option>
+                <option value="4">04 - Apr</option>
+                <option value="5">05 - May</option>
+                <option value="6">06 - Jun</option>
+                <option value="7">07 - Jul</option>
+                <option value="8">08 - Aug</option>
+                <option value="9">09 - Sep</option>
+                <option value="10">10 - Oct</option>
+                <option value="11">11 - Nov</option>
+                <option value="12">12 - Dec</option>
+              </select>
+            </label>
+            <label>
+              <span>Account Group</span>
+              <select id="filter-category">
+                <option value="ALL">All Accounts</option>
+                <option value="1000">1000 · Code & Automation</option>
+                <option value="2000">2000 · Finance & Audit Craft</option>
+                <option value="3000">3000 · Writing & Community</option>
+                <option value="4000">4000 · Write-Offs & Lessons</option>
+              </select>
+            </label>
+            <label>
+              <span>Status</span>
+              <select id="filter-status">
+                <option value="ALL">All Statuses</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Published">Published</option>
+                <option value="Write-Off">Write-Off</option>
+              </select>
+            </label>
+            <label class="search-field">
+              <span>Search Voucher</span>
+              <input type="search" id="filter-query" placeholder="SQLite, Excel, Sentry, cutoff..." />
+            </label>
+            <button type="button" class="btn btn-secondary btn-reset" id="btn-reset-filters">Reset</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table interactive-rows">
+              <thead>
+                <tr>
+                  <th>Voucher</th>
+                  <th>Date</th>
+                  <th>Entry & Debit Account</th>
+                  <th>Status</th>
+                  <th class="num">Hours</th>
+                  <th class="no-print">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="general-ledger-rows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: LIVE GITHUB AUDIT -->
+      <section class="panel" id="panel-github-sync" role="tabpanel">
+        <article class="card">
+          <div class="card-head">
+            <h2>Live GitHub Activity Verification</h2>
+            <span class="mono small-muted" id="github-source-tag">Source: Cached 2026-12-31 Snapshot</span>
+          </div>
+          <p class="section-intro">
+            Pull live public repository metadata from the GitHub REST API directly in your browser. Default is <code>buisituanvn</code>, or enter your own GitHub username to inspect your 2026 shipping footprint.
+          </p>
+
+          <form class="github-form no-print" id="github-sync-form">
+            <label for="github-username" class="sr-only">GitHub Username</label>
+            <input type="text" id="github-username" value="buisituanvn" autocomplete="off" spellcheck="false" placeholder="Enter GitHub username" />
+            <button type="submit" class="btn btn-primary" id="btn-github-fetch">Sync Live GitHub Ledger</button>
+          </form>
+          <p class="status-line mono" id="github-status-msg"></p>
+
+          <div class="kpi-strip compact" id="github-kpis"></div>
+          <div class="lang-pills" id="github-languages"></div>
+          <div class="repo-grid" id="github-repo-list"></div>
+        </article>
+      </section>
+
+      <!-- TAB 4: WRITE-OFF NOTES -->
+      <section class="panel" id="panel-write-offs" role="tabpanel">
+        <article class="card">
+          <div class="card-head">
+            <h2>Schedule of Write-Offs & Honest Dead Ends (Account 4000)</h2>
+            <span class="mono small-muted" id="writeoff-summary-badge">0 entries</span>
+          </div>
+          <p class="section-intro">
+            Every experiment that failed, hit a hard constraint, or closed at zero is booked here separately instead of being swept under the rug. Good accounting separates sunk costs from reusable lessons.
+          </p>
+          <div class="writeoff-list" id="writeoff-cards"></div>
+        </article>
+      </section>
+
+      <!-- TAB 5: CLOSE YOUR OWN 2026 -->
+      <section class="panel" id="panel-close-own" role="tabpanel">
+        <div class="grid-two">
+          <article class="card">
+            <div class="card-head">
+              <h2>Post a Custom 2026 Journal Entry</h2>
+              <span class="mono small-muted">Saved locally in browser</span>
+            </div>
+            <p class="section-intro">
+              Add one of your own 2026 milestones or write-offs. The ledger automatically balances your debit against <code>9000 · 2026 Time Equity</code> and updates every chart and export.
+            </p>
+            <form class="entry-form" id="custom-entry-form">
+              <div class="form-row">
+                <label>
+                  <span>Date (2026)</span>
+                  <input type="date" id="custom-date" value="2026-12-31" min="2026-01-01" max="2026-12-31" required />
+                </label>
+                <label>
+                  <span>Hours Spent</span>
+                  <input type="number" id="custom-hours" value="6" min="0.5" max="2000" step="0.5" required />
+                </label>
+              </div>
+              <label>
+                <span>Account Group</span>
+                <select id="custom-category">
+                  <option value="1000">1000 · Code & Automation</option>
+                  <option value="2000">2000 · Finance & Audit Craft</option>
+                  <option value="3000">3000 · Writing & Community</option>
+                  <option value="4000">4000 · Write-Offs & Lessons</option>
+                </select>
+              </label>
+              <label>
+                <span>Milestone or Write-Off Title</span>
+                <input type="text" id="custom-title" placeholder="Shipped my first CLI tool in Rust" required maxlength="110" />
+              </label>
+              <label>
+                <span>Concrete Artifact</span>
+                <input type="text" id="custom-artifact" placeholder="Repo link, workbook, or postmortem notes" maxlength="120" />
+              </label>
+              <label>
+                <span>Audit Note (What actually happened?)</span>
+                <textarea id="custom-note" rows="3" placeholder="Short, honest note on what worked or broke."></textarea>
+              </label>
+              <label>
+                <span>Lesson Carried Into 2027</span>
+                <input type="text" id="custom-lesson" placeholder="One concrete rule you are keeping next year." maxlength="140" />
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Post Balanced Entry</button>
+                <button type="button" class="btn btn-secondary" id="btn-clear-custom">Clear Custom Entries</button>
+              </div>
+              <p class="status-line mono" id="custom-form-msg"></p>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Export Your Closing Package</h2>
+              <span class="mono small-muted">Excel-Safe CSV + JSON</span>
+            </div>
+            <p class="section-intro">
+              Download the full balanced ledger (including any entries you added) to inspect in Excel, SQLite, or your own archive script. The CSV exporter escapes leading formula characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) so spreadsheets stay safe.
+            </p>
+            <div class="export-stack">
+              <button type="button" class="btn btn-primary" id="btn-export-csv-panel">Download Balanced CSV (.csv)</button>
+              <button type="button" class="btn btn-secondary" id="btn-export-json-panel">Download Raw Archive (.json)</button>
+              <button type="button" class="btn btn-secondary" id="btn-print-panel">Print / Save Audit PDF</button>
+            </div>
+
+            <div class="custom-list-box">
+              <h3>Your Custom Entries (<span id="custom-count">0</span>)</h3>
+              <ul class="custom-list" id="custom-entries-list"></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Built by <strong>Bui Si Tuan</strong> for the DEV New Year Challenge (December 2026). Zero frameworks, zero tracking scripts, verified with automated double-entry unit tests.
+      </p>
+    </footer>
+  </div>
+
+  <!-- AUDIT VOUCHER DRAWER / MODAL -->
+  <div class="modal-backdrop" id="voucher-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <span class="mono doc-code" id="modal-voucher-id">JE-2026-000</span>
+        <button type="button" class="btn-close" id="btn-close-modal" aria-label="Close voucher">Close</button>
+      </div>
+      <h2 id="modal-title">Voucher Title</h2>
+      <div class="voucher-lines">
+        <div>
+          <span class="voucher-label">Posting Date</span>
+          <strong class="mono" id="modal-date">2026-12-31</strong>
+        </div>
+        <div>
+          <span class="voucher-label">Status</span>
+          <strong id="modal-status">Shipped</strong>
+        </div>
+        <div>
+          <span class="voucher-label">Debit Account</span>
+          <strong class="mono" id="modal-debit">1010 · Code</strong>
+        </div>
+        <div>
+          <span class="voucher-label">Credit Account</span>
+          <strong class="mono" id="modal-credit">9000 · Time Equity</strong>
+        </div>
+        <div>
+          <span class="voucher-label">Amount (Dr / Cr)</span>
+          <strong class="mono" id="modal-hours">0.00 hrs / 0.00 hrs</strong>
+        </div>
+        <div>
+          <span class="voucher-label">Artifact</span>
+          <strong id="modal-artifact">-</strong>
+        </div>
+      </div>
+      <div class="voucher-body">
+        <h3>Audit Note</h3>
+        <p id="modal-note"></p>
+        <h3>Lesson Carried to 2027</h3>
+        <p class="lesson-box" id="modal-lesson"></p>
+        <p id="modal-link-wrap" hidden>
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Public Evidence</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "year-end-close-2026-archive",
+  "version": "1.0.0",
+  "description": "Personal General Ledger and Year-End Close Archive for 2026 built for the DEV New Year Challenge.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}
