@@ -165,7 +165,7 @@ function renderMonthlyChart(entries) {
 
   const wrap = document.getElementById("monthly-chart-wrap");
   wrap.innerHTML = `
-    <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" height="auto" role="img" aria-label="Monthly 2026 hours chart">
+    <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;height:auto;display:block" role="img" aria-label="Monthly 2026 hours chart">
       <line x1="${padLeft}" y1="${padTop + plotH}" x2="${svgW - padRight}" y2="${padTop + plotH}" stroke="#bfb49d" stroke-width="1" />
       ${barsSvg}
     </svg>`;
